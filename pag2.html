@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Para Daria - De parte de Fred</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: radial-gradient(circle at 20% 30%, #ffb3d9, #ff6b9d, #8b1a4a, #2e0a1e);
+            background-size: 400% 400%;
+            animation: moverGalaxia 15s ease-in-out infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Georgia', serif;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8), transparent),
+                              radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.6), transparent);
+            background-size: 200px 200px;
+            animation: brillarEstrellas 4s ease-in-out infinite alternate;
+            pointer-events: none; z-index: 0;
+        }
+
+        @keyframes moverGalaxia {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+        @keyframes brillarEstrellas {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        .tarjeta-pag2 {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 2.5rem 2rem;
+            max-width: 1000px; width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 200, 230, 0.3) inset;
+            position: relative; z-index: 1;
+            border: 1px solid rgba(255, 200, 230, 0.4);
+        }
+
+        .titulo-carta { text-align: center; margin-bottom: 2rem; }
+        .titulo-carta h1 {
+            font-size: 3rem; color: #fff;
+            text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493, 0 0 80px #ff69b4;
+            font-family: 'Georgia', cursive; letter-spacing: 2px;
+        }
+        .titulo-carta p {
+            color: #ffe6f0; font-size: 1.1rem; font-style: italic; margin-top: 0.3rem;
+            opacity: 0.9; text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        .grid-imagenes {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem;
+        }
+
+        .item-imagen {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 24px; padding: 1.5rem; text-align: center;
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .item-imagen:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 15px 50px rgba(255, 105, 180, 0.5);
+        }
+        .item-imagen img {
+            width: 100%; max-width: 200px; height: auto; border-radius: 20px;
+            margin-bottom: 1rem; border: 3px solid #ff9bcb;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3); background-color: #fff;
+        }
+        .item-imagen p {
+            color: #fff; font-size: 1rem; line-height: 1.6;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5); font-style: italic; max-width: 250px;
+        }
+        .item-imagen p strong { color: #ffb3d1; font-style: normal; }
+
+        .contenedor-boton {
+            text-align: center; margin-top: 1rem;
+            display: flex; flex-direction: column; align-items: center; gap: 20px;
+        }
+
+        .boton-regalo {
+            background: linear-gradient(145deg, #ff69b4, #ff1493); border: none; border-radius: 80px;
+            padding: 1.2rem 3rem; font-size: 1.5rem; color: #fff;
+            box-shadow: 0 8px 0 #a10f5a, 0 0 30px rgba(255, 105, 180, 0.6);
+            cursor: pointer; font-family: 'Georgia', serif;
+            transition: all 0.15s ease; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .boton-regalo:hover {
+            transform: scale(1.05);
+            background: linear-gradient(145deg, #ff85c1, #ff1a9b);
+            box-shadow: 0 8px 0 #b81365, 0 0 50px rgba(255, 105, 180, 0.8);
+        }
+        .boton-regalo:active { transform: translateY(5px); box-shadow: 0 3px 0 #a10f5a; }
+
+        /* --- BOTÓN DE MÚSICA ROSA --- */
+        .boton-musica {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid #ffb3d1;
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            color: #fff;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+        }
+        .boton-musica:hover {
+            background: rgba(255, 105, 180, 0.4);
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.7);
+            transform: scale(1.05);
+            border-color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .grid-imagenes { grid-template-columns: 1fr; gap: 1.5rem; }
+            .titulo-carta h1 { font-size: 2.2rem; }
+            .item-imagen img { max-width: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- REPRODUCTOR DE SOUNDCLOUD OCULTO (NO SE VE EN LA PANTALLA) -->
+<div id="soundcloud-container" style="position: absolute; width: 1px; height: 1px; left: -9999px; overflow: hidden;">
+    <!-- El código iframe que me diste, con auto_play=true -->
+    <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" 
+        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A1428440206&color=%23ff5500&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true">
+    </iframe>
+</div>
+
+<div class="tarjeta-pag2">
+    <div class="titulo-carta">
+        <h1>💖 Para el amor de mi vida 💖</h1>
+        <p>— Daria, hoy es tu día —</p>
+    </div>
+
+    <div class="grid-imagenes">
+        <div class="item-imagen">
+            <!-- CORREGIDO: hellokitty.jpg (todo minúscula) -->
+            <img src="images/hellokitty.jpg" alt="Hello Kitty">
+            <p>Mi Daria hermosa, cada día a tu lado es un regalo. Eres la dueña de mi corazón y la razón de mi sonrisa. <strong>¡Te amo con toda mi alma!</strong></p>
+        </div>
+        <div class="item-imagen">
+            <img src="images/hellokittymusculosa.jpg" alt="Hello Kitty Musculosa">
+            <p>Eres increíblemente <strong>fuerte y valiente</strong>. Admiro cómo nunca te rindes y enfrentas todo con una garra impresionante. <strong>Eres mi guerrera favorita.</strong></p>
+        </div>
+        <div class="item-imagen">
+            <img src="images/arañitayhello.jpg" alt="Arañita y Hello">
+            <p>Para mí es un <strong>día súper especial</strong> porque en este día nació el amor de mi vida. <strong>Me haces increíblemente feliz</strong> solo con saber que existes.</p>
+        </div>
+        <div class="item-imagen">
+            <img src="images/tibugato.jpg" alt="Tibugato">
+            <p>Espero con todo mi corazón poder celebrar <strong>muchísimos cumpleaños más</strong> a tu lado. Y muy, muy pronto, poder abrazarte y celebrarlo <strong>juntos en persona</strong>. Te amo más que a nada. <strong>❤️ ¡TE AMOOO! ❤️</strong></p>
+        </div>
+    </div>
+
+    <div class="contenedor-boton">
+        <!-- Botón para pausar o reanudar la música -->
+        <button class="boton-musica" id="btnMusica">⏸️ Pausar canción</button>
+        <button class="boton-regalo" id="botonRegalo">🎁 Mi regalo para ti 🎁</button>
+    </div>
+</div>
+
+<script>
+    // Obtenemos el iframe oculto
+    const iframe = document.querySelector('#soundcloud-container iframe');
+    const btnMusica = document.getElementById('btnMusica');
+    const botonRegalo = document.getElementById('botonRegalo');
+    
+    // Variable para saber si está sonando o no
+    let reproduciendo = true;
+
+    // Función para pausar la canción en SoundCloud
+    function pausarSoundCloud() {
+        iframe.src = iframe.src.replace("auto_play=true", "auto_play=false");
+        iframe.src = iframe.src.replace("auto_play=false", "auto_play=false"); // Reforzar
+        btnMusica.innerHTML = '▶️ Reproducir canción';
+        reproduciendo = false;
+    }
+
+    // Función para reanudar la canción en SoundCloud
+    function reanudarSoundCloud() {
+        iframe.src = iframe.src.replace("auto_play=false", "auto_play=true");
+        btnMusica.innerHTML = '⏸️ Pausar canción';
+        reproduciendo = true;
+    }
+
+    // Acción del botón de música
+    btnMusica.addEventListener('click', function() {
+        if (reproduciendo) {
+            pausarSoundCloud();
+        } else {
+            reanudarSoundCloud();
+        }
+    });
+
+    // Mensaje del regalo
+    botonRegalo.addEventListener('click', function() {
+        alert('💖 ¡Feliz cumpleaños, mi Daria hermosa! 💖\n\nEste es mi regalo para ti. Tal vez no es algo económico o material, pero lleva toda mi dedicación, mi tiempo y todo mi amor. Porque tú te mereces lo mejor del mundo.\n\nSiempre tuyo,\nFred. 🌹');
+    });
+</script>
+
+</body>
+</html>
